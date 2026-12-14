@@ -15,6 +15,18 @@
   --vp-c-brand-soft: rgba(122, 162, 255, 0.16);
 }
 
+/* ---------- 首页 Hero 通栏 ---------- */
+@media (min-width: 960px) {
+  .VPHero .main {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.VPHero .tagline {
+  max-width: none;
+}
+
 /* ---------- SourceRef ---------- */
 .source-ref {
   display: inline-flex;

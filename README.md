@@ -1,7 +1,7 @@
 # ACForge
 
 > AC = **A**gent **C**oding；Forge = 锻造、工坊、脚手架。
-> 一个 Agent Coding 前端落地实践解决方案：用可运行的示例 + 可执行的约束，把「让坏代码写不出来」讲清楚。
+> 一个 Agent Coding 前端落地实践解决方案：用可运行的示例 + 可执行的约束，把「让 AI 写不出坏代码」讲清楚。
 
 - 文档站：<https://ll0410.github.io/ACForge/>
 - 示例工程：<https://ll0410.github.io/ACForge/app/>

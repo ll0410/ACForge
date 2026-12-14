@@ -2,12 +2,8 @@
 layout: home
 
 hero:
-  name: ACForge
-  text: 让坏代码写不出来
+  text: 让 AI 写不出坏代码
   tagline: 以一个可运行的 Vue 3 示例，逐层拆解 Agent Coding 的前端落地方案：约束即代码、证据驱动评审、先内循环后外循环。
-  image:
-    src: /logo.svg
-    alt: ACForge
   actions:
     - theme: brand
       text: 开始阅读
@@ -37,9 +33,9 @@ features:
     link: /guide/exercises
 ---
 
-## 这个站怎么用
+## 如何使用
 
-本站不是 API 文档，而是**一条从设计到自动化的学习路径**。每一章都对应 `apps/vue3-example/` 里的真实文件，代码片段可以直接复制路径到编辑器里对照。
+本站不是 API 文档，而是**一条从设计到自动化的学习路径**。每一章都对应 `apps/vue3-example/` 示例工程里的真实文件，代码片段可以直接复制路径到编辑器里对照。
 
 <div class="learning-paths">
   <div class="learning-path">
@@ -76,6 +72,6 @@ pnpm run verify   # 门禁：lint 棘轮 + 类型 + 边界 + 单测 + 构建 + �
 **纠正即检查**：每次纠错都转成一条确定性检查。**消除优先于拦截**：能靠 API 设计让错误写不出来，就不要只加 lint。
 :::
 
-## 一个诚实的说明
+## Tips
 
-示例工程覆盖了 L1–L5 的主要机制，但**没有**包含 TLA+、Bombadil 属性测试、视觉回归基线，也没有真实生产指标数据。站点会明确标注这些边界——把「没做」说清楚，本身就是可信任的一部分。详见 [常见坑与反模式](/guide/pitfalls#一个诚实的边界-这个示例-没有-做什么)。
+示例工程覆盖了 L1–L5 的主要机制，但**没有**包含 TLA+、Bombadil 属性测试、视觉回归基线，也没有真实生产指标数据。站点会明确标注这些边界——把「没做」说清楚。详见 [常见坑与反模式](/guide/pitfalls#一个诚实的边界-这个示例-没有-做什么)。
