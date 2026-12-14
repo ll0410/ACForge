@@ -8,6 +8,7 @@ dist/
 artifacts/
 playwright-report/
 test-results/
+.screenshots/
 
 # 文档站构建缓存
 docs/.vitepress/cache/
