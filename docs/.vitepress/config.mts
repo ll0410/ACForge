@@ -148,6 +148,11 @@ export default defineConfig({
   themeConfig: {
     logo: '/logo.svg',
 
+    // 顶栏右侧的仓库入口图标，地址与文档内源码链接共用同一份配置
+    socialLinks: [
+      { icon: 'github', link: sourceRepo.url, ariaLabel: 'GitHub 仓库' },
+    ],
+
     nav: [
       { text: '学习路径', link: '/guide/overview', activeMatch: '/guide/' },
       { text: '动手实验', link: '/guide/exercises' },
