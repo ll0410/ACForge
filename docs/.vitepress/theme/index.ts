@@ -6,11 +6,13 @@ import LayerPyramid from './components/LayerPyramid.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 import SourceRef from './components/SourceRef.vue'
 import UrlStateDemo from './components/UrlStateDemo.vue'
+import { setupPwa } from './pwa'
 import './custom.css'
 
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
+    setupPwa()
     app.component('LayerPyramid', LayerPyramid)
     app.component('AntiPatternCompare', AntiPatternCompare)
     app.component('UrlStateDemo', UrlStateDemo)

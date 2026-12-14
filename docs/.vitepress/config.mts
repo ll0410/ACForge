@@ -20,6 +20,13 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    ['link', { rel: 'manifest', href: `${base}manifest.webmanifest` }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: `${base}icons/apple-touch-icon-180.png` }],
+    // 初始值给亮色背景，客户端启动后由 theme/pwa.ts 按当前主题改写
+    ['meta', { name: 'theme-color', content: '#ffffff' }],
+    ['meta', { name: 'mobile-web-app-capable', content: 'yes' }],
+    ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }],
+    ['meta', { name: 'apple-mobile-web-app-title', content: 'ACForge' }],
     ['script', {}, deepLinkBridge],
   ],
 
