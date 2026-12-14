@@ -17,3 +17,6 @@ docs/.vitepress/dist/
 # 系统与日志
 .DS_Store
 *.log
+
+# IDE 与 agent 工具
+.trae/
