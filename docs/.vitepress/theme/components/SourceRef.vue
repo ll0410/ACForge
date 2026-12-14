@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import { exampleAppPath, sourceRepo } from '../../repo'
 
 const props = defineProps<{ path: string; absolute?: boolean }>()
 
 const ROOT = '/Users/ryanluo/Desktop/DevSpace/ACForge/apps/vue3-example/'
+const href = computed(() => `${sourceRepo.url}/blob/${sourceRepo.branch}/${exampleAppPath}/${props.path}`)
 const copied = ref(false)
 
 async function copyPath(): Promise<void> {
@@ -22,7 +24,9 @@ async function copyPath(): Promise<void> {
 
 <template>
   <span class="source-ref">
-    <code>{{ path }}</code>
+    <a class="source-ref__link" :href="href" target="_blank" rel="noreferrer" title="在 GitHub 打开该文件">
+      <code>{{ path }}</code>
+    </a>
     <button type="button" class="source-ref__btn" :title="`复制绝对路径：${ROOT}${path}`" @click="copyPath">
       {{ copied ? '已复制' : '复制路径' }}
     </button>

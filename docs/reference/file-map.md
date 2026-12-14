@@ -19,13 +19,13 @@ title: 文件地图
 | `docs/` | 学习站（VitePress，就是你正在读的这份） |
 | `packages/` | 生态预留：`@acforge/cli`、`@acforge/ui`、共享配置 |
 
-> 以下各节路径均相对 `apps/vue3-example/`。
+> 以下各节路径均相对 `apps/vue3-example/`；与仓库根同名的文件写成完整路径以示区分。
 
 ## 示例工程根目录（`apps/vue3-example/`）
 
 | 文件 | 作用 |
 |---|---|
-| `package.json` | 脚本、依赖、`size-limit` 预算、pre-commit 钩子 |
+| `apps/vue3-example/package.json` | 脚本、依赖、`size-limit` 预算、pre-commit 钩子 |
 | `tsconfig.json` | 收紧类型（8 个严格开关） |
 | `eslint.config.js` | 约束矩阵的代码化，按作用域分层 |
 | `.eslint-baseline.json` | 存量违规冻结（绿地项目为 `{}`） |
@@ -33,7 +33,7 @@ title: 文件地图
 | `vite.config.ts` | 别名 `@`、`@acforge/ui`；挂 mock 插件 |
 | `vitest.config.ts` | jsdom、别名、`tests/unit` 范围 |
 | `playwright.config.ts` | E2E：串行、完整 Chromium、失败留证据 |
-| `AGENTS.md` | 只写无法编码的判断（< 100 行） |
+| `apps/vue3-example/AGENTS.md` | 只写无法编码的判断（< 100 行） |
 | `index.html` | 应用入口 HTML |
 | `env.d.ts` | Vite / Vue 类型声明 |
 
@@ -93,7 +93,7 @@ title: 文件地图
 |---|---|
 | `plugin.ts` | Vite 中间件：`/api/auth/*`、`/api/orders`、取消状态机（409） |
 | `seed.ts` | 确定性种子：137 条订单、四态轮转 |
-| `types.ts` | mock 侧类型 |
+| `mock/types.ts` | mock 侧类型 |
 
 ## `tests`：验证
 

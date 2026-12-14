@@ -64,6 +64,30 @@
   border-color: var(--vp-c-brand-1);
 }
 
+.source-ref__link {
+  text-decoration: none;
+}
+
+.source-ref__link:hover code {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+/* ---------- 行内代码指向仓库源码（构建时自动加链接） ---------- */
+.vp-doc a.source-link {
+  text-decoration: none;
+}
+
+.vp-doc a.source-link > code {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.vp-doc a.source-link:hover > code {
+  text-decoration-style: solid;
+}
+
 /* ---------- AntiPatternCompare ---------- */
 .apc {
   margin: 20px 0;

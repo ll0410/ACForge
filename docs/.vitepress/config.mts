@@ -1,4 +1,7 @@
+import { existsSync, readdirSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { defineConfig } from 'vitepress'
+import { sourceRepo } from './repo'
 
 /** GitHub Pages 项目站点固定部署在子路径下，head 里的绝对路径需手动带上。 */
 const base = '/ACForge/'
@@ -9,6 +12,84 @@ const deepLinkBridge =
   `if(location.pathname.startsWith(${JSON.stringify(`${appPath}/`)})){` +
   `sessionStorage.setItem('acforge:spa-deep-link',location.pathname.slice(${appPath.length})+location.search);` +
   `location.replace(${JSON.stringify(`${appPath}/`)})}`
+
+/** 构建产物与工具目录不算「可引用的源码」，也避免产物里的同名文件制造歧义。 */
+const NOT_SOURCE_DIRS = new Set([
+  'node_modules',
+  '.git',
+  'dist',
+  'cache',
+  'test-results',
+  'playwright-report',
+  '.screenshots',
+  '.trae',
+])
+
+function findRepoRoot(): string {
+  let dir = process.cwd()
+  while (!existsSync(join(dir, 'pnpm-workspace.yaml'))) {
+    const parent = dirname(dir)
+    if (parent === dir) break
+    dir = parent
+  }
+  return dir
+}
+
+function collectRepoEntries(root: string): { files: Set<string>; dirs: Set<string> } {
+  const files = new Set<string>()
+  const dirs = new Set<string>()
+
+  const walk = (abs: string, rel: string): void => {
+    for (const entry of readdirSync(abs, { withFileTypes: true })) {
+      if (NOT_SOURCE_DIRS.has(entry.name)) continue
+      const childRel = rel ? `${rel}/${entry.name}` : entry.name
+      if (entry.isDirectory()) {
+        dirs.add(childRel)
+        walk(join(abs, entry.name), childRel)
+      } else if (entry.isFile()) {
+        files.add(childRel)
+      }
+    }
+  }
+
+  walk(root, '')
+  return { files, dirs }
+}
+
+const repoEntries = collectRepoEntries(findRepoRoot())
+
+/**
+ * 把文档里的代码路径解析成仓库内的文件或目录，规则按优先级：
+ * 1. 路径在仓库根精确存在（`package.json`、`AGENTS.md`）→ 指向根级那份；
+ * 2. 否则按路径尾段匹配（文档多数按示例工程写相对路径，如 `mock/plugin.ts`），且要求唯一；
+ * 3. 仍不唯一（如 `index.ts` 有多处切片出口）就保持纯代码，不猜。
+ */
+function resolveSourceHref(raw: string): string | null {
+  const token = raw.trim().replace(/^\.\//, '')
+  if (token.length < 2 || !/^[A-Za-z0-9._\-/]+$/.test(token)) return null
+  // 站内路由（`/orders`）与包名/别名（`@acforge/ui`、`@/entities/order`）不是仓库路径
+  if (token.startsWith('/') || token.startsWith('@')) return null
+
+  const isDir = token.endsWith('/')
+  const target = token.replace(/\/+$/, '')
+  // 既没有扩展名也没有目录分隔符的短名字（`shared`、`order`）太宽泛，不当作路径
+  if (!target || (!isDir && !target.includes('/') && !/\.[A-Za-z0-9]+$/.test(target))) return null
+
+  const toHref = (path: string, kind: 'blob' | 'tree') =>
+    `${sourceRepo.url}/${kind}/${sourceRepo.branch}/${path}`
+  const unique = (pool: Set<string>): string | undefined => {
+    const hits = [...pool].filter((p) => p === target || p.endsWith(`/${target}`))
+    return hits.length === 1 ? hits[0] : undefined
+  }
+
+  if (!isDir) {
+    if (repoEntries.files.has(target)) return toHref(target, 'blob')
+    const file = unique(repoEntries.files)
+    if (file) return toHref(file, 'blob')
+  }
+  const dir = unique(repoEntries.dirs)
+  return dir ? toHref(dir, 'tree') : null
+}
 
 export default defineConfig({
   base,
@@ -47,6 +128,19 @@ export default defineConfig({
         if (!render) continue
         md.renderer.rules[rule] = (tokens, idx, options, env, self) =>
           render(tokens, idx, options, env, self).replace(rootHrefRE, `href="${base}`)
+      }
+
+      /**
+       * 文档用行内代码指代仓库文件（`eslint.config.js`、`src/app/router/index.ts`）。
+       * 构建时按仓库真实文件表解析，能唯一确定就包成 GitHub 链接，指不到的保持纯代码。
+       */
+      md.renderer.rules.code_inline = (tokens, idx, options, env, self) => {
+        const token = tokens[idx]
+        const code = `<code${self.renderAttrs(token)}>${md.utils.escapeHtml(token.content)}</code>`
+        const href = resolveSourceHref(token.content)
+        return href
+          ? `<a class="source-link" href="${href}" target="_blank" rel="noreferrer">${code}</a>`
+          : code
       }
     },
   },

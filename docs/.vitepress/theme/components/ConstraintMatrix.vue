@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { exampleAppPath, sourceRepo } from '../../repo'
+
+const appHref = `${sourceRepo.url}/tree/${sourceRepo.branch}/${exampleAppPath}`
 
 type Status = '已实现' | '部分实现' | '未实现'
 type Category = '类型' | 'Vue' | '架构' | '风格' | '工程'
@@ -112,7 +115,7 @@ const visible = computed(() =>
     </div>
 
     <p class="cm__foot">
-      表格按 <code>apps/vue3-example</code> 的真实配置核对。第 11 条（<code>!important</code>）与第 14 条（注释策略）尚未编码，
+      表格按 <a class="source-link" :href="appHref" target="_blank" rel="noreferrer"><code>apps/vue3-example</code></a> 的真实配置核对。第 11 条（<code>!important</code>）与第 14 条（注释策略）尚未编码，
       正是留给你的练习：先问「能不能用 API 设计消除」，再决定是否值得加规则。
     </p>
   </div>

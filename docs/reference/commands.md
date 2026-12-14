@@ -75,7 +75,7 @@ E2E 不在 `verify` 里，因为启动浏览器慢；但它同样在 CI 门禁�
 
 ## 本地钩子
 
-`package.json` 里配置了 `simple-git-hooks` + `lint-staged`：
+`apps/vue3-example/package.json` 里配置了 `simple-git-hooks` + `lint-staged`：
 
 ```json
 "simple-git-hooks": { "pre-commit": "pnpm exec lint-staged" },

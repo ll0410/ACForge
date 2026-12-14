@@ -29,7 +29,7 @@ title: 约束矩阵
 | 11 | `!important` 滥用 | 禁（allowlist） | 未配置 | error | ❌ 未实现 |
 | 12 | 路由同步 import | pages 必须懒加载 | `ImportDeclaration` 选择器 | error | ✅ 已实现 |
 | 13 | 巨型依赖直引 | 体积预算 | `size-limit` 220 kB | error | ⚠️ 部分实现 |
-| 14 | 解释性注释为坏方案辩护 | 限注释 | 仅 `AGENTS.md` 约定 + skill | warn | ❌ 未实现 |
+| 14 | 解释性注释为坏方案辩护 | 限注释 | 仅 `apps/vue3-example/AGENTS.md` 约定 + skill | warn | ❌ 未实现 |
 | 15 | 缺 emits 声明 | 强制声明 | `vue/require-explicit-emits` | error | ✅ 已实现 |
 
 ## 关于两条「未实现」
@@ -47,7 +47,7 @@ title: 约束矩阵
 「禁止辩护型注释」很难被正则准确判断。示例工程选择：
 
 - 用 `/no-dead-comments` skill 做**人工/agent 评审**；
-- 在 `AGENTS.md` 里只写判断标准：「注释解释为什么，不解释做什么；不注释掉的死代码」。
+- 在 `apps/vue3-example/AGENTS.md` 里只写判断标准：「注释解释为什么，不解释做什么；不注释掉的死代码」。
 
 这正好演示了一个原则：**不是所有问题都值得写成 lint；写成一条误报率 30% 的规则，比不写更糟。**
 
