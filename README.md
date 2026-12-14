@@ -3,8 +3,9 @@
 > AC = **A**gent **C**oding；Forge = 锻造、工坊、脚手架。
 > 一个 Agent Coding 前端落地实践解决方案：用可运行的示例 + 可执行的约束，把「让坏代码写不出来」讲清楚。
 
-- 学习站（文档）：<https://ll0410.github.io/ACForge/>
-- 示例工程（可交互 Demo）：<https://ll0410.github.io/ACForge/app/>
+- 文档站：<https://ll0410.github.io/ACForge/>
+- 示例工程：<https://ll0410.github.io/ACForge/app/>
+- 深链（刷新可用）： https://ll0410.github.io/ACForge/app/orders
 - 源码仓库：<https://github.com/ll0410/ACForge>
 
 ## 这个仓库是什么
