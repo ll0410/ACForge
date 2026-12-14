@@ -15,7 +15,7 @@ const routes: RouteRecordRaw[] = [
 
 /** 鉴权守卫：路由懒加载 + meta.requiresAuth 收口，避免每个页面各写一份权限逻辑。 */
 export function createAppRouter() {
-  const router = createRouter({ history: createWebHistory(), routes })
+  const router = createRouter({ history: createWebHistory(import.meta.env.BASE_URL), routes })
 
   router.beforeEach(async (to) => {
     const session = useSessionStore()

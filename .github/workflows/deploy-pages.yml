@@ -1,0 +1,61 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: 构建文档站（根路径 /ACForge/）
+        run: pnpm run docs:build
+
+      - name: 构建示例工程（子路径 /ACForge/app/ + 浏览器端 mock）
+        run: pnpm run build
+        env:
+          VITE_BASE_PATH: /ACForge/app/
+          VITE_DEMO_MOCK: '1'
+
+      - name: 组装站点产物
+        run: |
+          mkdir -p _site/app
+          cp -R docs/.vitepress/dist/. _site/
+          cp -R apps/vue3-example/dist/. _site/app/
+          # 单页应用深链回退：GitHub Pages 会用 404.html 兜底，再由前端路由接管
+          cp _site/app/index.html _site/app/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

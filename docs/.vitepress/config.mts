@@ -1,13 +1,17 @@
 import { defineConfig } from 'vitepress'
 
+/** GitHub Pages 项目站点固定部署在子路径下，head 里的绝对路径需手动带上。 */
+const base = '/ACForge/'
+
 export default defineConfig({
+  base,
   lang: 'zh-CN',
   title: 'ACForge',
   description: 'ACForge：Agent Coding 前端落地实践方案。以一个可运行的 Vue 3 示例，逐层解读约束即代码与证据驱动评审。',
   cleanUrls: true,
   lastUpdated: false,
 
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]],
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }]],
 
   markdown: {
     lineNumbers: true,

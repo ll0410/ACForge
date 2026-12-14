@@ -4,6 +4,8 @@ import { defineConfig } from 'vite'
 import { acforgeMockApi } from './mock/plugin'
 
 export default defineConfig({
+  // 部署到 GitHub Pages 项目站点时位于子路径（如 /ACForge/app/），由构建时间环境变量注入
+  base: process.env.VITE_BASE_PATH ?? '/',
   plugins: [vue(), acforgeMockApi()],
   resolve: {
     alias: {
