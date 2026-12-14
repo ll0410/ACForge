@@ -19,16 +19,22 @@ hero:
 features:
   - title: L1 代码库与架构设计
     details: FSD 五层、公共出口、@acforge/ui 组合式 API。用 API 设计让整类错误无法表达，而不是靠评审去发现。
+    link: /guide/l1-architecture
   - title: L2 约束即代码
     details: 严格 tsconfig、ESLint 分层规则、dependency-cruiser 架构边界、棘轮 baseline 只拦新增。
+    link: /guide/l2-types-lint
   - title: L3 验证与证据
     details: 单测锁死竞态与不变量，Playwright 产出录像 / trace，状态图说清允许的迁移。
+    link: /guide/l3-unit
   - title: L4 散文治理
     details: AGENTS.md 少于 100 行，只写无法编码的判断；7 个 skill 把人机共用的工作流沉淀下来。
+    link: /guide/l4-agents
   - title: L5 外循环自动化
     details: CI 门禁、风险分级、指标熔断、确定性发布冒烟。先让内循环可靠，再打开自动化。
+    link: /guide/l5-ci
   - title: 可动手的示例
     details: 7 个实验：加一条约束、把筛选放进 URL、新增订单状态、给改动做风险分级、故意触发棘轮。
+    link: /guide/exercises
 ---
 
 ## 这个站怎么用
