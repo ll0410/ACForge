@@ -1,0 +1,75 @@
+# 夜间全量验证 + 发布冒烟（落地方案 §6.1 夜间任务 / §6.3 发布冒烟例程）
+# 白天跑门禁，夜里跑「像真实用户」的探索与不变量检查，并归档证据包。
+name: 夜间全量验证与发布冒烟
+
+on:
+  schedule:
+    # UTC 18:00 = 北京时间 02:00
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  smoke:
+    name: 关键旅程 + 随机探索
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+
+      - name: 全量 E2E（含录像 / trace）
+        run: pnpm run test:evidence
+
+      - name: 启动本地服务（不依赖后端，天然可复现）
+        run: |
+          pnpm run dev --host 127.0.0.1 --port 4173 --strictPort &
+          for _ in {1..30}; do
+            if curl -sf http://127.0.0.1:4173/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "本地服务启动超时" >&2
+          exit 1
+
+      - name: 发布冒烟：像真实用户一样随机探索 + 不变量断言
+        id: smoke
+        continue-on-error: true
+        run: node scripts/release-smoke.mjs --base-url http://127.0.0.1:4173
+
+      - name: 归档证据包（截图 + report.json + 录像）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-smoke-evidence
+          path: |
+            artifacts/smoke/
+            playwright-report/
+          retention-days: 30
+
+      # 自动修复环：CI 失败 → 开修复 issue → agent 定位 → 开修复 PR → 走门禁与风险分级
+      # （修复 PR 若落在 tests/docs，分级为 low，可自动合并；落在 src/shared/ui 则必须人工评审）
+      - name: 失败 → 自动开修复 issue
+        if: steps.smoke.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "发布冒烟失败：$(date -u +%Y-%m-%d)" \
+            --label autofix \
+            --body "$(printf '夜间发布冒烟未通过，请勿带病发版。\n\n证据包：本次 run 的 release-smoke-evidence artifact（含截图与 report.json）。\n\n处置：按 .agents/skills/verify.md 定位 → 开修复 PR → 过 CI 门禁 → 由风险分级决定人工评审或自动合并。')"
+
+      - name: 有失败就让 job 失败（熔断：禁止带病发版）
+        if: steps.smoke.outcome == 'failure'
+        run: exit 1

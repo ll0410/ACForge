@@ -1,0 +1,18 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+
+# 测试与冒烟产物
+artifacts/
+playwright-report/
+test-results/
+
+# 文档站构建缓存
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+# 系统与日志
+.DS_Store
+*.log

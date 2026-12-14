@@ -1,0 +1,24 @@
+# 高风险路径：必须领域 owner 人工评审，禁止自动合并（见落地方案 §6.2）
+
+# 鉴权与路由守卫
+/src/app/                     @acforge/platform-owners
+/src/entities/session/        @acforge/auth-owners
+
+# 公共契约：@acforge/ui 一旦破坏，影响所有页面
+/src/shared/ui/               @acforge/ui-kit-owners
+/src/shared/api/              @acforge/platform-owners
+
+# 约束与构建本身：改动会影响全仓库门禁
+/eslint.config.js             @acforge/platform-owners
+/tsconfig.json                @acforge/platform-owners
+/.dependency-cruiser.cjs      @acforge/platform-owners
+/.github/workflows/           @acforge/platform-owners
+/scripts/                     @acforge/platform-owners
+
+# 中风险：业务能力内部逻辑，1 名评审即可
+/src/features/                @acforge/feature-reviewers
+/src/pages/                   @acforge/feature-reviewers
+
+# 低风险：测试与文档改动无需 owner
+/tests/                       @acforge/feature-reviewers
+/docs/                        @acforge/feature-reviewers

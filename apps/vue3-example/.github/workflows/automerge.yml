@@ -1,0 +1,65 @@
+# 自动合并 + 风险分级 + 熔断（落地方案 §6.2 / §6.4）
+# 原则：只有低风险（样式/文案/测试/类型修复/注释清理）且指标未越线时才自动合并；
+# 鉴权、@acforge/ui 契约、约束配置一律转人工，且禁止自动合并。
+name: 自动合并（风险分级）
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    name: 分级 → 熔断 → 合并或转人工
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_branch }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 找到本次 CI 对应的 PR
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh pr list --state open --head "${{ github.event.workflow_run.head_branch }}" --json number --jq '.[0].number')
+          echo "number=${number}" >> "$GITHUB_OUTPUT"
+
+      - name: 风险分级
+        id: risk
+        if: steps.pr.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/risk-classify.mjs --pr "${{ steps.pr.outputs.number }}" --summary
+
+      # 指标越线或指标缺失都会熔断；continue-on-error 让后续步骤能读到 allowed
+      - name: 熔断护栏
+        id: breaker
+        if: steps.pr.outputs.number != ''
+        continue-on-error: true
+        run: node scripts/circuit-breaker.mjs --level "${{ steps.risk.outputs.level }}" --summary
+
+      - name: 低风险 → 自动合并
+        if: steps.breaker.outputs.allowed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge "${{ steps.pr.outputs.number }}" --squash --auto
+
+      - name: 中 / 高风险 → 转人工评审
+        if: steps.pr.outputs.number != '' && steps.breaker.outputs.allowed != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr edit "${{ steps.pr.outputs.number }}" --add-label needs-human-review
+          gh pr comment "${{ steps.pr.outputs.number }}" --body "$(printf '风险分级为 `%s`，未通过熔断护栏，已转人工评审。\n\n理由：%s\n\n解除方式：由 CODEOWNERS 指定的 owner 评审；若属指标缺失/误判，先补齐 governance/metrics.json 再重跑。' "${{ steps.risk.outputs.level }}" "${{ steps.breaker.outputs.reason }}")"

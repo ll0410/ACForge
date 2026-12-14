@@ -1,0 +1,40 @@
+{
+  "name": "acforge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ACForge：Agent Coding 前端落地实践方案（单仓多包）",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=20.19",
+    "pnpm": ">=10"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "simple-git-hooks"
+    ]
+  },
+  "scripts": {
+    "dev:app": "pnpm --filter acforge-vue3-example run dev",
+    "build": "pnpm --filter acforge-vue3-example run build",
+    "lint": "pnpm --filter acforge-vue3-example run lint",
+    "lint:fix": "pnpm --filter acforge-vue3-example run lint:fix",
+    "lint:ratchet": "pnpm --filter acforge-vue3-example run lint:ratchet",
+    "baseline": "pnpm --filter acforge-vue3-example run baseline",
+    "typecheck": "pnpm --filter acforge-vue3-example run typecheck",
+    "deps:check": "pnpm --filter acforge-vue3-example run deps:check",
+    "test:unit": "pnpm --filter acforge-vue3-example run test:unit",
+    "test:unit:watch": "pnpm --filter acforge-vue3-example run test:unit:watch",
+    "test:evidence": "pnpm --filter acforge-vue3-example run test:evidence",
+    "size": "pnpm --filter acforge-vue3-example run size",
+    "risk:classify": "pnpm --filter acforge-vue3-example run risk:classify",
+    "circuit:check": "pnpm --filter acforge-vue3-example run circuit:check",
+    "smoke": "pnpm --filter acforge-vue3-example run smoke",
+    "verify": "pnpm --filter acforge-vue3-example run verify",
+    "docs:dev": "pnpm --filter acforge-docs run docs:dev",
+    "docs:build": "pnpm --filter acforge-docs run docs:build",
+    "docs:preview": "pnpm --filter acforge-docs run docs:preview",
+    "check:all": "pnpm run verify && pnpm run docs:build"
+  }
+}

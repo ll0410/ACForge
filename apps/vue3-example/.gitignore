@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+artifacts/
+governance/metrics.json
+.vite/
+*.local
+.DS_Store

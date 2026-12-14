@@ -1,0 +1,94 @@
+import { defineConfig } from 'vitepress'
+
+export default defineConfig({
+  lang: 'zh-CN',
+  title: 'ACForge',
+  description: 'ACForge：Agent Coding 前端落地实践方案。以一个可运行的 Vue 3 示例，逐层解读约束即代码与证据驱动评审。',
+  cleanUrls: true,
+  lastUpdated: false,
+
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]],
+
+  markdown: {
+    lineNumbers: true,
+    theme: { light: 'github-light', dark: 'github-dark' },
+  },
+
+  themeConfig: {
+    logo: '/logo.svg',
+
+    nav: [
+      { text: '学习路径', link: '/guide/overview', activeMatch: '/guide/' },
+      { text: '动手实验', link: '/guide/exercises' },
+      { text: '参考', link: '/reference/constraint-matrix', activeMatch: '/reference/' },
+    ],
+
+    sidebar: [
+      {
+        text: '开始',
+        items: [
+          { text: '如何读这个示例', link: '/guide/overview' },
+        ],
+      },
+      {
+        text: 'L1 · 代码库与架构设计',
+        items: [
+          { text: '分层与依赖方向', link: '/guide/l1-architecture' },
+          { text: '内部 UI Kit 与组合式 API', link: '/guide/l1-ui-kit' },
+        ],
+      },
+      {
+        text: 'L2 · 约束即代码',
+        items: [
+          { text: '类型与 ESLint 约束', link: '/guide/l2-types-lint' },
+          { text: '架构边界', link: '/guide/l2-boundaries' },
+          { text: '棘轮：只拦新增', link: '/guide/l2-ratchet' },
+        ],
+      },
+      {
+        text: 'L3 · 验证与证据',
+        items: [
+          { text: '单元测试', link: '/guide/l3-unit' },
+          { text: 'E2E 与证据', link: '/guide/l3-e2e' },
+          { text: '状态机与不变量', link: '/guide/l3-statechart' },
+        ],
+      },
+      {
+        text: 'L4 · 散文治理',
+        items: [{ text: 'AGENTS.md 与 skills', link: '/guide/l4-agents' }],
+      },
+      {
+        text: 'L5 · 外循环自动化',
+        items: [{ text: 'CI、风险分级与熔断', link: '/guide/l5-ci' }],
+      },
+      {
+        text: '工程治理',
+        items: [
+          { text: '度量与规则生命周期', link: '/guide/metrics' },
+          { text: '常见坑与反模式', link: '/guide/pitfalls' },
+          { text: '落地路线', link: '/guide/roadmap' },
+        ],
+      },
+      {
+        text: '练习',
+        items: [{ text: '动手实验（7 个）', link: '/guide/exercises' }],
+      },
+      {
+        text: '参考',
+        items: [
+          { text: '约束矩阵', link: '/reference/constraint-matrix' },
+          { text: '命令速查', link: '/reference/commands' },
+          { text: '文件地图', link: '/reference/file-map' },
+        ],
+      },
+    ],
+
+    outline: { level: [2, 3], label: '本页目录' },
+    search: { provider: 'local' },
+    docFooter: { prev: '上一篇', next: '下一篇' },
+    footer: {
+      message: '基于 apps/vue3-example 示例工程与《Agent Coding 前端落地方案（Vue 3）》',
+      copyright: '仅用于学习与内部参考',
+    },
+  },
+})

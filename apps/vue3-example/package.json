@@ -1,0 +1,69 @@
+{
+  "name": "acforge-vue3-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "lint:ratchet": "node scripts/check-baseline.mjs",
+    "baseline": "node scripts/generate-baseline.mjs",
+    "deps:check": "depcruise src --config .dependency-cruiser.cjs",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "test:evidence": "playwright test",
+    "size": "size-limit",
+    "risk:classify": "node scripts/risk-classify.mjs",
+    "circuit:check": "node scripts/circuit-breaker.mjs",
+    "smoke": "node scripts/release-smoke.mjs",
+    "verify": "pnpm run lint:ratchet && pnpm run typecheck && pnpm run deps:check && pnpm run test:unit && pnpm run build && pnpm run size",
+    "prepare": "simple-git-hooks || true"
+  },
+  "dependencies": {
+    "pinia": "^4.1.0",
+    "vue": "^3.5.45",
+    "vue-router": "^5.5.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@size-limit/file": "^14.3.0",
+    "@types/node": "^22.0.0",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/test-utils": "^2.6.0",
+    "dependency-cruiser": "^18.7.2",
+    "eslint": "^10.15.0",
+    "eslint-plugin-vue": "^10.12.1",
+    "jsdom": "^31.0.1",
+    "lint-staged": "^17.6.1",
+    "simple-git-hooks": "^2.14.0",
+    "size-limit": "^14.3.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0",
+    "vue-tsc": "^3.3.14"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged"
+  },
+  "lint-staged": {
+    "*.{ts,vue}": [
+      "eslint --fix"
+    ]
+  },
+  "size-limit": [
+    {
+      "name": "app bundle (gzip)",
+      "path": "dist/assets/*.js",
+      "limit": "220 kB"
+    }
+  ]
+}

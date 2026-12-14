@@ -1,0 +1,50 @@
+{
+  "$comment": "风险分级（落地方案 §6.2）。与 .github/CODEOWNERS 一一对应：low 可自动合并，medium 需 1 名人工评审，high 必须领域 owner 评审且禁止自动合并。同一变更命中多条规则时取最高风险级。",
+  "levels": {
+    "low": { "autoMerge": true, "requiredReviews": 0 },
+    "medium": { "autoMerge": false, "requiredReviews": 1 },
+    "high": { "autoMerge": false, "requiredReviews": 2, "requiresCodeOwner": true }
+  },
+  "default": "high",
+  "rules": [
+    {
+      "level": "high",
+      "reason": "鉴权、路由守卫、公共契约、约束配置本身：出错影响全站或被自动合并放大",
+      "match": [
+        "src/app/**",
+        "src/entities/session/**",
+        "src/shared/api/**",
+        "src/shared/ui/**",
+        "eslint.config.js",
+        "tsconfig.json",
+        ".dependency-cruiser.cjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        ".github/**",
+        "scripts/**",
+        "governance/**",
+        "mock/**"
+      ]
+    },
+    {
+      "level": "medium",
+      "reason": "业务能力内部逻辑：需要 1 名人工评审",
+      "match": [
+        "src/features/**",
+        "src/pages/**",
+        "src/entities/**",
+        "src/shared/**",
+        "vite.config.ts",
+        "vitest.config.ts",
+        "playwright.config.ts",
+        "index.html"
+      ]
+    },
+    {
+      "level": "low",
+      "reason": "测试、文档、样式、文案：可由自动化闭环处理",
+      "match": ["tests/**", "docs/**", "AGENTS.md", ".agents/**", "**/*.md", "src/**/*.css"]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$comment": "熔断护栏（落地方案 §6.4）。指标可由外循环按日写入 governance/metrics.json（该文件是产物，不入库）。任一指标越线、或指标缺失，即暂停自动合并转人工。",
+  "circuitBreaker": {
+    "revertRate": { "max": 0.02, "window": "7d", "label": "回滚率" },
+    "changeFailureRate": { "max": 0.15, "window": "7d", "label": "变更失败率" },
+    "escapedDefectRate": { "max": 0.05, "window": "30d", "label": "逃逸缺陷率" },
+    "frontendErrorRate": { "max": 0.01, "window": "1d", "label": "前端错误率" },
+    "lcpMs": { "max": 2500, "window": "7d", "label": "LCP" },
+    "inpMs": { "max": 200, "window": "7d", "label": "INP" },
+    "cls": { "max": 0.1, "window": "7d", "label": "CLS" }
+  },
+  "autofixBudget": {
+    "maxOpenFixPRs": 5,
+    "maxPRsPerDay": 10,
+    "maxTokensPerDay": 3000000
+  }
+}

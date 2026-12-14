@@ -1,0 +1,78 @@
+# 内循环门禁（落地方案 §6.1）：先让内循环产出可靠结果，再谈自动化。
+# 顺序不可颠倒：这里的每一步都对应 L1–L3 的确定性检查，不是「跑一下看看」。
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: 门禁（lint / 类型 / 边界 / 单测 / 构建 / 体积 / E2E）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # 必须装完整 chromium：headless shell 里 requestAnimationFrame 不触发，
+      # 会让 Playwright 的 click 稳定性检查一直等到超时（见 playwright.config.ts）
+      - run: pnpm exec playwright install --with-deps chromium
+
+      # 棘轮：只拦新增违规，存量已冻结在 .eslint-baseline.json
+      - run: pnpm run lint:ratchet
+      - run: pnpm run typecheck
+      - run: pnpm run deps:check
+      - run: pnpm run test:unit
+      - run: pnpm run build
+      - run: pnpm run size
+      - run: pnpm run test:evidence
+
+      - name: 归档验证证据（录像 / 截图 / trace）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-evidence
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+      - name: 归档预览产物（供平台侧预览部署消费）
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-build
+          path: dist/
+          retention-days: 3
+
+  risk:
+    name: 风险分级（决定能否自动合并）
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 按变更文件分级
+        id: risk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/risk-classify.mjs --pr "${{ github.event.pull_request.number }}" --summary
