@@ -33,6 +33,22 @@ export default defineConfig({
   markdown: {
     lineNumbers: true,
     theme: { light: 'github-light', dark: 'github-dark' },
+
+    /**
+     * VitePress 只给 Markdown 链接注入 base，Markdown 里手写的原生 HTML 不会被处理。
+     * 首页卡片这类 `<a href="/guide/...">` 部署到子路径后会指向站点根目录而 404，
+     * 这里统一补上 base；已经带 base 或协议相对（`//host`）的写法保持原样。
+     */
+    config(md) {
+      const rootHrefRE = new RegExp(`href="/(?!${base.slice(1)}|/)`, 'g')
+
+      for (const rule of ['html_block', 'html_inline'] as const) {
+        const render = md.renderer.rules[rule]
+        if (!render) continue
+        md.renderer.rules[rule] = (tokens, idx, options, env, self) =>
+          render(tokens, idx, options, env, self).replace(rootHrefRE, `href="${base}`)
+      }
+    },
   },
 
   themeConfig: {
