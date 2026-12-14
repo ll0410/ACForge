@@ -5,7 +5,7 @@
 
 - 文档站：<https://ll0410.github.io/ACForge/>
 - 示例工程：<https://ll0410.github.io/ACForge/app/>
-- 深链（刷新可用）： https://ll0410.github.io/ACForge/app/orders
+- 深链（刷新可用）：<https://ll0410.github.io/ACForge/app/orders>
 - 源码仓库：<https://github.com/ll0410/ACForge>
 
 ## 这个仓库是什么
