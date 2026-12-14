@@ -43,8 +43,7 @@ jobs:
           mkdir -p _site/app
           cp -R docs/.vitepress/dist/. _site/
           cp -R apps/vue3-example/dist/. _site/app/
-          # 单页应用深链回退：GitHub Pages 会用 404.html 兜底，再由前端路由接管
-          cp _site/app/index.html _site/app/404.html
+          # 示例工程的深链由文档站根级 404 页面转存，应用启动时再还原为真实路由
 
       - uses: actions/upload-pages-artifact@v3
         with:

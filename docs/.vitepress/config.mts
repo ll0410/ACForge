@@ -3,6 +3,13 @@ import { defineConfig } from 'vitepress'
 /** GitHub Pages 项目站点固定部署在子路径下，head 里的绝对路径需手动带上。 */
 const base = '/ACForge/'
 
+/** 示例工程与文档站同域不同路径；它没有自己的 404.html，深链由根级 404 页面转存后再还原。 */
+const appPath = `${base}app`
+const deepLinkBridge =
+  `if(location.pathname.startsWith(${JSON.stringify(`${appPath}/`)})){` +
+  `sessionStorage.setItem('acforge:spa-deep-link',location.pathname.slice(${appPath.length})+location.search);` +
+  `location.replace(${JSON.stringify(`${appPath}/`)})}`
+
 export default defineConfig({
   base,
   lang: 'zh-CN',
@@ -11,7 +18,10 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: false,
 
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }]],
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    ['script', {}, deepLinkBridge],
+  ],
 
   markdown: {
     lineNumbers: true,
